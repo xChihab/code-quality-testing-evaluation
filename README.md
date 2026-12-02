@@ -293,7 +293,6 @@ fix(db): await sqlite schema and seed writes
 
 L'application a été reprise « en l'état » et contient encore des problèmes, prévus comme branches `fix/` séparées :
 
-- Un middleware de journalisation garde en mémoire, sans limite, toutes les requêtes (en-têtes et tokens compris).
 - L'URL de l'API côté frontend (`http://localhost:3001/api`) est écrite en dur.
 
 ## Avancement du projet
