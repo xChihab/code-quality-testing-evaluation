@@ -3,6 +3,7 @@ import express, { type Express } from 'express';
 import jwt from 'jsonwebtoken';
 import request from 'supertest';
 
+import { JWT_SECRET } from '../../config';
 import * as db from '../../db/database';
 import productRoutes from '../productRoutes';
 import userRoutes from '../userRoutes';
@@ -10,11 +11,10 @@ import userRoutes from '../userRoutes';
 describe('API Routes Integration Tests', () => {
   let app: Express;
   let token: string;
-  const SECRET = 'your-super-secret-key-that-should-not-be-hardcoded';
 
   beforeAll(async () => {
     await db.connect();
-    token = jwt.sign({ id: 1, username: 'admin' }, SECRET);
+    token = jwt.sign({ id: 1, username: 'admin' }, JWT_SECRET);
 
     app = express();
     app.use(bodyParser.json());
