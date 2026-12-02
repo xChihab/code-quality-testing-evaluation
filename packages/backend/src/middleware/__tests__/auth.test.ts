@@ -2,11 +2,10 @@ import type { Request, Response } from 'express';
 
 import jwt, { type JwtPayload } from 'jsonwebtoken';
 
+import { JWT_SECRET } from '../../config';
 import auth from '../auth';
 
 describe('Auth Middleware', () => {
-  const SECRET = 'your-super-secret-key-that-should-not-be-hardcoded';
-
   test('returns 401 if no authorization header is provided', () => {
     const req = { headers: {} };
     const res = {
@@ -38,7 +37,7 @@ describe('Auth Middleware', () => {
   });
 
   test('calls next() and attaches user payload if token is valid', () => {
-    const token = jwt.sign({ id: 1, username: 'testuser' }, SECRET);
+    const token = jwt.sign({ id: 1, username: 'testuser' }, JWT_SECRET);
     const req = { headers: { authorization: `Bearer ${token}` } } as Request;
     const res = {};
     const next = jest.fn();
