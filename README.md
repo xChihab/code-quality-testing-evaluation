@@ -17,6 +17,7 @@ ces consignes est suivi dans la section [Avancement du projet](#avancement-du-pr
 - [Tests et couverture](#tests-et-couverture)
 - [Hooks Git](#hooks-git)
 - [Performance : Lighthouse CI](#performance--lighthouse-ci)
+- [Gestion des erreurs (frontend)](#gestion-des-erreurs-frontend)
 - [Référence de l'API](#référence-de-lapi)
 - [Workflow Git](#workflow-git)
 - [Limites connues](#limites-connues)
@@ -242,6 +243,29 @@ conservés localement dans `.lighthouseci/` (ignoré par Git). Le serveur de dé
 scores de performance représentatifs, il faut auditer un build de production (`npm run build`)
 servi de manière statique.
 
+## Gestion des erreurs (frontend)
+
+Les erreurs de rendu React sont interceptées par le composant
+[`ErrorBoundary`](packages/frontend/src/components/ErrorBoundary.tsx), placé à deux niveaux :
+
+| Niveau | Emplacement                                             | Rôle                                                                                          |
+| ------ | ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Global | `src/index.tsx`, autour de `<App />`                    | Dernier filet de sécurité : affiche un écran d'erreur au lieu d'une page blanche              |
+| Pages  | `src/App.tsx`, autour des routes (`RouteErrorBoundary`) | Une page qui plante n'emporte pas la barre de navigation ; l'utilisateur peut changer de page |
+
+Comportement de `ErrorBoundary` :
+
+- affiche un message accessible (`role="alert"`) avec deux boutons : **Try again** (réessaie d'afficher le contenu) et
+  **Reload Page** (recharge la page) ;
+- se réinitialise automatiquement quand une valeur de `resetKeys` change : au niveau des pages, c'est le chemin de la
+  route, donc naviguer vers une autre page fait disparaître l'erreur ;
+- n'affiche le détail technique de l'erreur qu'en développement, jamais en production ;
+- journalise l'erreur avec `console.error` et accepte une prop `onError` (par exemple pour l'envoyer à un service de
+  logs) ainsi qu'une prop `fallback` pour personnaliser l'écran d'erreur.
+
+Les error boundaries ne capturent que les erreurs levées pendant le rendu : les erreurs des appels à l'API sont gérées
+dans chaque page (`try/catch` et message d'erreur affiché).
+
 ## Référence de l'API
 
 URL de base : `http://localhost:3001/api`. Les routes marquées 🔒 nécessitent un en-tête
@@ -320,5 +344,6 @@ L'application a été reprise « en l'état » et contient encore des problèmes
 - [ ] Design system, responsive, mode sombre
 - [x] TypeScript (backend et frontend, mode `strict`)
 - [ ] Plugins ESLint pour TypeScript
-- [ ] Error boundaries, gestion d'état, système de logs, gestion des variables d'environnement
+- [x] Error boundaries (globale et par page, réinitialisation à la navigation)
+- [ ] Gestion d'état, système de logs, gestion des variables d'environnement
 - [ ] Catégories de produits, recherche, tri/filtrage, pagination, rôles utilisateurs
