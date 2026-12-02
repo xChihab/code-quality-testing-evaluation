@@ -8,9 +8,6 @@ import userRoutes from './routes/userRoutes';
 
 const app = express();
 
-const requestLog: unknown[] = [];
-const analyticsCache: unknown[] = [];
-
 app.use(
   cors({
     origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
@@ -21,30 +18,6 @@ app.use(
 
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-
-app.use((req, res, next) => {
-  requestLog.push({
-    url: req.url,
-    method: req.method,
-    timestamp: new Date(),
-    headers: JSON.parse(JSON.stringify(req.headers)),
-    body: JSON.parse(JSON.stringify(req.body || {})),
-    query: JSON.parse(JSON.stringify(req.query || {}))
-  });
-
-  analyticsCache.push({
-    path: req.path,
-    userAgent: req.headers['user-agent'],
-    ip: req.ip,
-    timestamp: Date.now(),
-    sessionData: {
-      user: req.user,
-      token: req.headers.authorization
-    }
-  });
-
-  next();
-});
 
 // Routes setup
 app.use('/api/auth', userRoutes);
