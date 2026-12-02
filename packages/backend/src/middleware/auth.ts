@@ -2,6 +2,8 @@ import type { NextFunction, Request, Response } from 'express';
 
 import jwt, { type JwtPayload } from 'jsonwebtoken';
 
+import { JWT_SECRET } from '../config';
+
 declare global {
   namespace Express {
     interface Request {
@@ -19,7 +21,7 @@ const auth = (req: Request, res: Response, next: NextFunction): void => {
   }
 
   try {
-    const decoded = jwt.verify(token.split(' ')[1], 'your-super-secret-key-that-should-not-be-hardcoded');
+    const decoded = jwt.verify(token.split(' ')[1], JWT_SECRET);
 
     req.user = decoded;
     next();

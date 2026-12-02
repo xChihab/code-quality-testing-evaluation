@@ -5,6 +5,7 @@ import path from 'path';
 
 const testDatabasePath = path.join(os.tmpdir(), `quality-tests-${process.pid}-${randomUUID()}.sqlite`);
 process.env.DB_PATH = testDatabasePath;
+process.env.JWT_SECRET = 'test-secret';
 
 afterAll(() => {
   for (const suffix of ['', '-shm', '-wal']) {
