@@ -6,6 +6,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 
 import App from './App';
+import ErrorBoundary from './components/ErrorBoundary';
 import 'moment/locale/fr';
 import 'moment/locale/es';
 import 'moment/locale/de';
@@ -58,7 +59,11 @@ const renderApp = () => {
   try {
     const appRoot = ReactDOM.createRoot(root);
 
-    appRoot.render(<App />);
+    appRoot.render(
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
+    );
 
     if (isDev) {
       const endTime = performance.now();
