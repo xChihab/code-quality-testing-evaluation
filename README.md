@@ -44,12 +44,14 @@ ces consignes est suivi dans la section [Avancement du projet](#avancement-du-pr
 │   │   │   ├── db/          # Connexion SQLite et migrations (+ __tests__)
 │   │   │   ├── middleware/  # Authentification JWT (+ __tests__)
 │   │   │   ├── routes/      # Routeurs Express (+ __tests__)
+│   │   │   ├── config.ts    # Lecture des variables d'environnement
 │   │   │   ├── server.ts    # Point d'entrée de l'application
 │   │   │   └── testSetup.ts # Base de données temporaire pour chaque exécution de Jest
 │   │   ├── eslint.config.js
 │   │   ├── jest.config.js   # Jest + ts-jest
 │   │   ├── tsconfig.json    # Vérification des types (sources + tests)
 │   │   ├── tsconfig.build.json # Compilation vers dist/ (sans les tests)
+│   │   ├── .env.example     # Modèle du fichier .env
 │   │   └── .lintstagedrc.json
 │   └── frontend/            # Application React (port 3000)
 │       ├── src/
@@ -74,7 +76,7 @@ ces consignes est suivi dans la section [Avancement du projet](#avancement-du-pr
 
 ### Prérequis
 
-- Node.js 18 ou plus récent
+- Node.js 22.9 ou plus récent (option `--env-file-if-exists`)
 - npm 8 ou plus récent (support des workspaces)
 
 ### Installation
@@ -91,6 +93,7 @@ Husky.
 ### Lancer l'application
 
 ```bash
+cp packages/backend/.env.example packages/backend/.env  # puis changer JWT_SECRET
 npm run dev
 ```
 
@@ -103,10 +106,15 @@ par Git.
 
 ### Variables d'environnement (backend)
 
-| Variable  | Valeur par défaut                      | Description              |
-| --------- | -------------------------------------- | ------------------------ |
-| `PORT`    | `3001`                                 | Port du serveur de l'API |
-| `DB_PATH` | `packages/backend/src/database.sqlite` | Chemin de la base SQLite |
+Le backend lit `packages/backend/.env` s'il existe (ignoré par Git, modèle dans
+[`.env.example`](packages/backend/.env.example)).
+
+| Variable      | Valeur par défaut                      | Description                       |
+| ------------- | -------------------------------------- | --------------------------------- |
+| `JWT_SECRET`  | aucune, obligatoire                    | Clé de signature des tokens JWT   |
+| `PORT`        | `3001`                                 | Port du serveur de l'API          |
+| `DB_PATH`     | `packages/backend/src/database.sqlite` | Chemin de la base SQLite          |
+| `CORS_ORIGIN` | `http://localhost:3000`                | Origine autorisée à appeler l'API |
 
 ## Scripts disponibles
 
@@ -285,8 +293,6 @@ fix(db): await sqlite schema and seed writes
 
 L'application a été reprise « en l'état » et contient encore des problèmes, prévus comme branches `fix/` séparées :
 
-- Le secret JWT est écrit en dur dans le backend au lieu d'être lu depuis une variable d'environnement.
-- CORS accepte toutes les origines (`origin: '*'`).
 - Un middleware de journalisation garde en mémoire, sans limite, toutes les requêtes (en-têtes et tokens compris).
 - L'URL de l'API côté frontend (`http://localhost:3001/api`) est écrite en dur.
 

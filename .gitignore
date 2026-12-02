@@ -7,3 +7,4 @@ packages/backend/src/database.sqlite
 .lighthouseci
 dist
 build
+.env

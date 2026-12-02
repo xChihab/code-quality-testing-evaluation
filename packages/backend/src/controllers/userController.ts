@@ -4,6 +4,7 @@ import type { RunResult } from 'sqlite3';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
+import { JWT_SECRET } from '../config';
 import * as db from '../db/database';
 
 interface User {
@@ -31,7 +32,7 @@ export const registerUser = (req: Request, res: Response) => {
         return res.status(500).json({ error: 'Error creating user' });
       }
 
-      const token = jwt.sign({ id: this.lastID }, 'your-super-secret-key-that-should-not-be-hardcoded', {
+      const token = jwt.sign({ id: this.lastID }, JWT_SECRET, {
         expiresIn: 86400
       });
 
@@ -52,7 +53,7 @@ export const loginUser = (req: Request, res: Response) => {
     const passwordIsValid = bcrypt.compareSync(password, user.password);
     if (!passwordIsValid) return res.status(401).json({ auth: false, token: null });
 
-    const token = jwt.sign({ id: user.id }, 'your-super-secret-key-that-should-not-be-hardcoded', { expiresIn: 86400 });
+    const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: 86400 });
 
     res.status(200).json({
       auth: true,
