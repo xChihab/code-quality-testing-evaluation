@@ -109,11 +109,12 @@ par Git.
 Le backend lit `packages/backend/.env` s'il existe (ignoré par Git, modèle dans
 [`.env.example`](packages/backend/.env.example)).
 
-| Variable     | Valeur par défaut                      | Description                     |
-| ------------ | -------------------------------------- | ------------------------------- |
-| `JWT_SECRET` | aucune, obligatoire                    | Clé de signature des tokens JWT |
-| `PORT`       | `3001`                                 | Port du serveur de l'API        |
-| `DB_PATH`    | `packages/backend/src/database.sqlite` | Chemin de la base SQLite        |
+| Variable      | Valeur par défaut                      | Description                       |
+| ------------- | -------------------------------------- | --------------------------------- |
+| `JWT_SECRET`  | aucune, obligatoire                    | Clé de signature des tokens JWT   |
+| `PORT`        | `3001`                                 | Port du serveur de l'API          |
+| `DB_PATH`     | `packages/backend/src/database.sqlite` | Chemin de la base SQLite          |
+| `CORS_ORIGIN` | `http://localhost:3000`                | Origine autorisée à appeler l'API |
 
 ## Scripts disponibles
 
@@ -292,7 +293,6 @@ fix(db): await sqlite schema and seed writes
 
 L'application a été reprise « en l'état » et contient encore des problèmes, prévus comme branches `fix/` séparées :
 
-- CORS accepte toutes les origines (`origin: '*'`).
 - Un middleware de journalisation garde en mémoire, sans limite, toutes les requêtes (en-têtes et tokens compris).
 - L'URL de l'API côté frontend (`http://localhost:3001/api`) est écrite en dur.
 
